@@ -1,0 +1,1 @@
+- [Mobile overflow gotchas](mobile-overflow.md) — fixed body min-width clips narrow viewports; overflow-x:hidden masks scrollWidth measurement; screenshot tool can't see horizontal overflow.
