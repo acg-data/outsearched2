@@ -1,45 +1,49 @@
-# [Project name]
+# OutSearched
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+A marketing site for OutSearched — proprietary deal sourcing and buy-side advisory for lower middle market (LMM) private equity firms, family offices, independent sponsors, and corporate development teams.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
-- `pnpm run typecheck` — full typecheck across all packages
-- `pnpm run build` — typecheck + build all packages
-- `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
-- `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Web app runs via the `artifacts/web: web` workflow (`pnpm --filter @workspace/web run dev`)
+- `pnpm --filter @workspace/web run typecheck` — typecheck the web app
+- `pnpm --filter @workspace/web run build` — production build (static, output in `dist/public`)
 
 ## Stack
 
-- pnpm workspaces, Node.js 24, TypeScript 5.9
-- API: Express 5
-- DB: PostgreSQL + Drizzle ORM
-- Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- pnpm workspaces, Node.js, TypeScript 5.9
+- Web: React 19 + Vite (static site, served at `/`)
+- Routing: react-router v7 (`BrowserRouter`, SPA fallback configured for production)
+- Styling: Tailwind CSS v3 + PostCSS, shadcn theme tokens, lucide-react icons
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/web/` — the OutSearched marketing site (ported from github.com/acg-data/outsearched2)
+  - `src/pages/` — page components (Home, About, WhoWeServe, Services, FAQ, Contact, NotFound)
+  - `src/templates/` — dynamic detail pages (BuyerPage, ServicePage)
+  - `src/components/` — Layout, Blocks, Button
+  - `src/data/site.ts` — site content (copy, services, buyer segments, FAQs)
+  - `src/lib/constants.ts` — site constants (booking URL, contact email, Vimeo URL)
+  - `public/assets/` — images and static assets
+- `artifacts/api-server/`, `lib/*` — unused scaffold packages from the monorepo template
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
+- The site is fully static/frontend-only; no backend or database is used.
+- Tailwind v3 (not the monorepo scaffold's v4) is used because the source project ships a v3 + shadcn config.
+- Routing base path is derived from `import.meta.env.BASE_URL` so the app works under any preview prefix.
 
 ## Product
 
-_Describe the high-level user-facing capabilities of this app once they exist._
+A multi-page marketing site with a hero video, service offerings, buyer segments, FAQs, and a Calendly-based "Book a strategy call" CTA.
 
 ## User preferences
 
-_Populate as you build — explicit user instructions worth remembering across sessions._
+_None recorded yet._
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- The hero Vimeo embed may not render inside the screenshot/preview sandbox (shows a connection-security message); it works for real visitors.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for workspace structure and package details
