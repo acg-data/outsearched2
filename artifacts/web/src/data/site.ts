@@ -844,8 +844,7 @@ export const servicePages: ServicePageContent[] = [
       "Deliver measurable results",
     ],
     setupQuote: "Smarter systems. Better outcomes.",
-    proofImageUrl:
-      "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?auto=format&fit=crop&w=900&q=80",
+    proofImageUrl: "/assets/ai-proof.png",
     faq: [
       {
         question: "What types of AI solutions do you implement?",
@@ -872,10 +871,8 @@ export const servicePages: ServicePageContent[] = [
     ctaHeading: "Let's implement AI that drives real results.",
     ctaBody:
       "We'll help you identify opportunities, implement the right solutions, and unlock the full potential of AI for your firm.",
-    heroImageUrl:
-      "https://images.unsplash.com/photo-1677442135703-1787eea5ce01?auto=format&fit=crop&w=1200&q=80",
-    ctaImageUrl:
-      "https://images.unsplash.com/photo-1639322537228-f710d846310a?auto=format&fit=crop&w=900&q=80",
+    heroImageUrl: "/assets/ai-hero.png",
+    ctaImageUrl: "/assets/ai-cta.png",
   },
 ];
 
