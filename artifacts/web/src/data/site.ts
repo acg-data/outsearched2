@@ -602,8 +602,8 @@ export const servicePages: ServicePageContent[] = [
     ctaHeading: "Let's build your pipeline together.",
     ctaBody:
       "A stronger pipeline starts here. We'll build your outreach engine so you can focus on what you do best—closing deals and leading your firm.",
-    heroImageUrl: "/assets/ibd-hero.png",
-    ctaImageUrl: "/assets/ibd-cta.png",
+    heroImageUrl: "/assets/ibd-cta.png",
+    ctaImageUrl: "/assets/ibd-hero.png",
   },
   {
     slug: "fractional-business-development",

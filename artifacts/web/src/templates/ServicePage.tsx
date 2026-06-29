@@ -129,7 +129,7 @@ export default function ServicePage() {
           <img
             src={page.heroImageUrl}
             alt=""
-            className="h-full w-full object-cover opacity-35"
+            className="h-full w-full object-cover opacity-60"
             aria-hidden="true"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/20" />
@@ -313,7 +313,7 @@ export default function ServicePage() {
               <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
                 {page.provenImpactHeading}
               </h2>
-              <p className="mt-4 text-base leading-7 text-ivory/78">{page.provenImpactBody}</p>
+              <p className="mt-4 text-base leading-7 text-white">{page.provenImpactBody}</p>
             </div>
             <div className={cn("grid gap-4", statsColClass)}>
               {page.serviceStats.map((stat) => (
@@ -322,9 +322,9 @@ export default function ServicePage() {
                   className="flex flex-col rounded-lg border border-white/15 bg-white/[0.08] p-5"
                 >
                   <p className="font-heading text-3xl text-gold md:text-4xl">{stat.value}</p>
-                  <p className="label mt-3 text-ivory/72">{stat.label}</p>
+                  <p className="label mt-3 text-white">{stat.label}</p>
                   {stat.detail && (
-                    <p className="mt-2 text-xs leading-5 text-ivory/62">{stat.detail}</p>
+                    <p className="mt-2 text-xs leading-5 text-white">{stat.detail}</p>
                   )}
                 </div>
               ))}
@@ -340,7 +340,7 @@ export default function ServicePage() {
                     <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-gold text-gold">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    <span className="text-sm leading-7 text-ivory/82">{item}</span>
+                    <span className="text-sm leading-7 text-white">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -388,7 +388,7 @@ export default function ServicePage() {
           <img
             src={page.ctaImageUrl}
             alt=""
-            className="h-full w-full object-cover opacity-40"
+            className="h-full w-full object-cover opacity-60"
             aria-hidden="true"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-transparent" />
