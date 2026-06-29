@@ -305,8 +305,17 @@ export default function ServicePage() {
       </section>
 
       {/* ── PROVEN IMPACT ──────────────────────────────────── */}
-      <section className="bg-ink py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+      <section className="relative overflow-hidden bg-ink py-16 md:py-24">
+        <div className="absolute inset-0">
+          <img
+            src={page.proofImageUrl}
+            alt=""
+            className="h-full w-full object-cover opacity-45"
+            aria-hidden="true"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-ink/85 via-ink/70 to-ink/90" />
+        </div>
+        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
             <div>
               <p className="label text-gold">Proven Impact</p>
@@ -331,7 +340,7 @@ export default function ServicePage() {
             </div>
           </div>
 
-          <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="mt-10 grid gap-6 lg:grid-cols-2 lg:items-center">
             <div className="rounded-lg border border-white/15 bg-white/[0.08] p-6">
               <p className="label text-gold">{page.setupTitle}</p>
               <ul className="mt-5 grid gap-3">
@@ -345,19 +354,10 @@ export default function ServicePage() {
                 ))}
               </ul>
             </div>
-            <div className="relative min-h-[220px] overflow-hidden rounded-lg bg-navyLight">
-              <img
-                src={page.proofImageUrl}
-                alt=""
-                className="h-full w-full object-cover opacity-40"
-                aria-hidden="true"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/40 to-transparent" />
-              <div className="absolute bottom-0 left-0 right-0 p-6">
-                <p className="font-heading text-xl uppercase tracking-wide text-gold">
-                  {page.setupQuote}
-                </p>
-              </div>
+            <div className="lg:pl-6">
+              <p className="font-heading text-2xl uppercase leading-snug tracking-wide text-gold md:text-3xl">
+                {page.setupQuote}
+              </p>
             </div>
           </div>
         </div>
