@@ -129,7 +129,7 @@ export default function ServicePage() {
           <img
             src={page.heroImageUrl}
             alt=""
-            className="h-full w-full object-cover opacity-60"
+            className="h-full w-full object-cover opacity-75"
             style={{ objectPosition: page.heroImagePosition ?? "center" }}
             aria-hidden="true"
           />
