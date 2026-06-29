@@ -88,6 +88,7 @@ export interface ServicePageContent {
   ctaHeading: string;
   ctaBody: string;
   heroImageUrl: string;
+  heroImagePosition?: string;
   ctaImageUrl: string;
 }
 
@@ -603,6 +604,7 @@ export const servicePages: ServicePageContent[] = [
     ctaBody:
       "A stronger pipeline starts here. We'll build your outreach engine so you can focus on what you do best—closing deals and leading your firm.",
     heroImageUrl: "/assets/ibd-cta.png",
+    heroImagePosition: "78% 38%",
     ctaImageUrl: "/assets/ibd-hero.png",
   },
   {

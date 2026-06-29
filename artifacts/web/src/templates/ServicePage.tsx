@@ -130,6 +130,7 @@ export default function ServicePage() {
             src={page.heroImageUrl}
             alt=""
             className="h-full w-full object-cover opacity-60"
+            style={{ objectPosition: page.heroImagePosition ?? "center" }}
             aria-hidden="true"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/85 to-ink/20" />
