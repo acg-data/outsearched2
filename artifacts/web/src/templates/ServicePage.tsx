@@ -401,7 +401,7 @@ export default function ServicePage() {
             <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
               {page.ctaHeading}
             </h2>
-            <p className="mt-5 text-base leading-7 text-ivory/82 md:text-lg">{page.ctaBody}</p>
+            <p className="mt-5 text-base leading-7 text-white md:text-lg">{page.ctaBody}</p>
             <div className="mt-8">
               <Button to={BOOKING_HASH} size="large">
                 Book A Strategy Call
