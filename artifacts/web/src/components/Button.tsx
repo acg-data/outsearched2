@@ -29,7 +29,7 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase tracking-[0.08em] transition",
+    "inline-flex items-center justify-center gap-2 whitespace-nowrap rounded-full font-bold uppercase tracking-[0.08em] transition",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
     size === "large" ? "min-h-[52px] px-7 text-[13px]" : "min-h-11 px-5 text-[12px]",
     variantClasses[variant],
