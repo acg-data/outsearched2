@@ -102,7 +102,7 @@ function FAQRow({ question, answer }: { question: string; answer: string }) {
       </button>
       {open && (
         <div className="px-6 pb-5">
-          <p className="text-sm leading-7 text-ivory/64">{answer}</p>
+          <p className="text-sm leading-7 text-ivory/80">{answer}</p>
         </div>
       )}
     </div>
@@ -150,12 +150,12 @@ export default function ServicePage() {
             </div>
 
             <div className="mt-10 border-t border-white/10 pt-8">
-              <p className="label text-ivory/40">Trusted by Dealmakers</p>
+              <p className="label text-ivory/65">Trusted by Dealmakers</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
                 {trustedLogos.map((name) => (
                   <span
                     key={name}
-                    className="font-heading text-base font-normal tracking-wide text-ivory/50 transition hover:text-ivory/80"
+                    className="font-heading text-base font-normal tracking-wide text-ivory/75 transition hover:text-ivory"
                   >
                     {name}
                   </span>
@@ -206,14 +206,14 @@ export default function ServicePage() {
               <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-4xl text-balance">
                 {page.builtForHeading}
               </h2>
-              <p className="mt-4 text-base leading-7 text-ivory/60">{page.builtForBody}</p>
+              <p className="mt-4 text-base leading-7 text-ivory/80">{page.builtForBody}</p>
               <ul className="mt-7 grid gap-3">
                 {page.builtForChecklist.map((item) => (
                   <li key={item} className="flex items-start gap-3">
                     <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-gold text-gold">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    <span className="text-sm leading-7 text-ivory/70">{item}</span>
+                    <span className="text-sm leading-7 text-ivory/85">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -221,15 +221,15 @@ export default function ServicePage() {
 
             {/* Right: VS comparison */}
             <div className="grid items-start gap-4 sm:grid-cols-[1fr_auto_1fr]">
-              <div className="rounded-lg border border-white/10 bg-white/5 p-5">
-                <p className="label text-gold/70">{page.vsLeft.title}</p>
+              <div className="rounded-lg border border-white/15 bg-white/[0.08] p-5">
+                <p className="label text-gold">{page.vsLeft.title}</p>
                 <ul className="mt-5 grid gap-3">
                   {page.vsLeft.items.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-gold/50 text-gold">
                         <Check className="size-3" aria-hidden="true" />
                       </span>
-                      <span className="text-sm leading-6 text-ivory/65">{item}</span>
+                      <span className="text-sm leading-6 text-ivory/80">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -241,15 +241,15 @@ export default function ServicePage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/5 p-5">
-                <p className="label text-gold/70">{page.vsRight.title}</p>
+              <div className="rounded-lg border border-white/15 bg-white/[0.08] p-5">
+                <p className="label text-gold">{page.vsRight.title}</p>
                 <ul className="mt-5 grid gap-3">
                   {page.vsRight.items.map((item) => (
                     <li key={item} className="flex items-start gap-3">
                       <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-gold/50 text-gold">
                         <Check className="size-3" aria-hidden="true" />
                       </span>
-                      <span className="text-sm leading-6 text-ivory/65">{item}</span>
+                      <span className="text-sm leading-6 text-ivory/80">{item}</span>
                     </li>
                   ))}
                 </ul>
@@ -313,18 +313,18 @@ export default function ServicePage() {
               <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
                 {page.provenImpactHeading}
               </h2>
-              <p className="mt-4 text-base leading-7 text-ivory/58">{page.provenImpactBody}</p>
+              <p className="mt-4 text-base leading-7 text-ivory/78">{page.provenImpactBody}</p>
             </div>
             <div className={cn("grid gap-4", statsColClass)}>
               {page.serviceStats.map((stat) => (
                 <div
                   key={stat.label}
-                  className="flex flex-col rounded-lg border border-white/10 bg-white/5 p-5"
+                  className="flex flex-col rounded-lg border border-white/15 bg-white/[0.08] p-5"
                 >
                   <p className="font-heading text-3xl text-gold md:text-4xl">{stat.value}</p>
-                  <p className="label mt-3 text-ivory/55">{stat.label}</p>
+                  <p className="label mt-3 text-ivory/72">{stat.label}</p>
                   {stat.detail && (
-                    <p className="mt-2 text-xs leading-5 text-ivory/42">{stat.detail}</p>
+                    <p className="mt-2 text-xs leading-5 text-ivory/62">{stat.detail}</p>
                   )}
                 </div>
               ))}
@@ -332,7 +332,7 @@ export default function ServicePage() {
           </div>
 
           <div className="mt-10 grid gap-6 lg:grid-cols-2">
-            <div className="rounded-lg border border-white/10 bg-white/5 p-6">
+            <div className="rounded-lg border border-white/15 bg-white/[0.08] p-6">
               <p className="label text-gold">{page.setupTitle}</p>
               <ul className="mt-5 grid gap-3">
                 {page.setup.map((item) => (
@@ -340,7 +340,7 @@ export default function ServicePage() {
                     <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-gold text-gold">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    <span className="text-sm leading-7 text-ivory/68">{item}</span>
+                    <span className="text-sm leading-7 text-ivory/82">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -401,7 +401,7 @@ export default function ServicePage() {
             <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
               {page.ctaHeading}
             </h2>
-            <p className="mt-5 text-base leading-7 text-ivory/64 md:text-lg">{page.ctaBody}</p>
+            <p className="mt-5 text-base leading-7 text-ivory/82 md:text-lg">{page.ctaBody}</p>
             <div className="mt-8">
               <Button to={BOOKING_HASH} size="large">
                 Book A Strategy Call
