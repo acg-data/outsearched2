@@ -90,6 +90,7 @@ export interface ServicePageContent {
   heroImageUrl: string;
   heroImagePosition?: string;
   ctaImageUrl: string;
+  ctaImagePosition?: string;
 }
 
 export const homeMeta: PageMeta = {
@@ -690,10 +691,10 @@ export const servicePages: ServicePageContent[] = [
     ctaEyebrow: "Ready to Grow?",
     ctaHeading: "Leverage senior BD expertise—without the full-time cost.",
     ctaBody: "We become your fractional BD partner and help you build a stronger pipeline, faster.",
-    heroImageUrl:
-      "https://images.unsplash.com/photo-1484480974693-6ca0a78fb36b?auto=format&fit=crop&w=1200&q=80",
-    ctaImageUrl:
-      "https://images.unsplash.com/photo-1526628953301-3cd2fa946fc0?auto=format&fit=crop&w=900&q=80",
+    heroImageUrl: "/assets/fbd-hero.png",
+    heroImagePosition: "66% 70%",
+    ctaImageUrl: "/assets/fbd-cta.png",
+    ctaImagePosition: "60% 55%",
   },
   {
     slug: "buy-side-ma-advisory",

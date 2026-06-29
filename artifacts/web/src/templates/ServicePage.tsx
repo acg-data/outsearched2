@@ -390,6 +390,7 @@ export default function ServicePage() {
             src={page.ctaImageUrl}
             alt=""
             className="h-full w-full object-cover opacity-60"
+            style={{ objectPosition: page.ctaImagePosition ?? "center" }}
             aria-hidden="true"
           />
           <div className="absolute inset-0 bg-gradient-to-r from-ink via-ink/75 to-transparent" />
