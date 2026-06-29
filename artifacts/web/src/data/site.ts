@@ -664,8 +664,7 @@ export const servicePages: ServicePageContent[] = [
       "Drives pipeline and measurable results",
     ],
     setupQuote: "Your team. Our expertise. Shared success.",
-    proofImageUrl:
-      "https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=80",
+    proofImageUrl: "/assets/fbd-proof.png",
     faq: [
       {
         question: "How does fractional BD differ from internal hiring?",
