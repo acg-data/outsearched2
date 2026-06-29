@@ -9,7 +9,6 @@ import ContactPage from "@/pages/Contact";
 import NotFoundPage from "@/pages/NotFound";
 import BuyerPage from "@/templates/BuyerPage";
 import ServicePage from "@/templates/ServicePage";
-import InternalBusinessDevelopment from "@/pages/InternalBusinessDevelopment";
 
 export default function App() {
   return (
@@ -20,7 +19,6 @@ export default function App() {
         <Route path="/who-we-serve" element={<WhoWeServePage />} />
         <Route path="/who-we-serve/:slug" element={<BuyerPage />} />
         <Route path="/services" element={<ServicesPage />} />
-        <Route path="/services/internal-business-development" element={<InternalBusinessDevelopment />} />
         <Route path="/services/:slug" element={<ServicePage />} />
         <Route path="/faqs" element={<FAQPage />} />
         <Route path="/contact" element={<ContactPage />} />

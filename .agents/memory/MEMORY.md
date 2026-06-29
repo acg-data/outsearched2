@@ -1,1 +1,2 @@
 - [Mobile overflow gotchas](mobile-overflow.md) — fixed body min-width clips narrow viewports; overflow-x:hidden masks scrollWidth measurement; screenshot tool can't see horizontal overflow.
+- [Pulling upstream changes](upstream-port.md) — this artifact ports github.com/acg-data/outsearched2; shared `@/` aliases let you copy source files wholesale; service pages are data-driven via one generic template, don't build per-service pages.
