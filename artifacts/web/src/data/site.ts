@@ -550,13 +550,13 @@ export const servicePages: ServicePageContent[] = [
     eyebrow: "Internal Business Development",
     heroTitle: "An internal BD extension of your team, under your brand.",
     heroGoldLine: "extension of your team,",
-    lead: "We embed as your Internal Business Development rep—executing outreach, generating qualified meetings, and building your pipeline.",
-    whatWeDoHeading: "We operate as your internal resource—focused on results.",
+    lead: "We embed as your Internal Business Development rep, executing outreach, generating qualified meetings, and building your pipeline.",
+    whatWeDoHeading: "We operate as your internal resource, focused on results.",
     whatWeDoBody:
-      "We embed with your firm as an internal resource focused on your growth. We do the outbound, build the pipeline, and create qualified opportunities—under your brand.",
+      "We embed with your firm as an internal resource focused on your growth. We do the outbound, build the pipeline, and create qualified opportunities under your brand.",
     featureCards: [
       { icon: "UserRound", title: "Dedicated seat", body: "A full-time BD rep dedicated to your firm, your goals, your pipeline." },
-      { icon: "BarChart2", title: "Managed pipeline", body: "Outreach, follow-up, and tracking—so your calendar stays full where they are." },
+      { icon: "BarChart2", title: "Managed pipeline", body: "Outreach, follow-up, and tracking, so your calendar stays full where they are." },
       { icon: "Globe", title: "Full-channel coverage", body: "Email, LinkedIn, calls, events, and more. We meet prospects where they are." },
       { icon: "ShieldCheck", title: "You stay in control", body: "We operate under your brand, with your messaging, and your standards." },
     ],
@@ -603,7 +603,7 @@ export const servicePages: ServicePageContent[] = [
     ctaEyebrow: "Ready to Grow?",
     ctaHeading: "Let's build your pipeline together.",
     ctaBody:
-      "A stronger pipeline starts here. We'll build your outreach engine so you can focus on what you do best—closing deals and leading your firm.",
+      "A stronger pipeline starts here. We'll build your outreach engine so you can focus on what you do best: closing deals and leading your firm.",
     heroImageUrl: "/assets/ibd-cta.png",
     heroImagePosition: "78% 38%",
     ctaImageUrl: "/assets/ibd-hero.png",
@@ -624,10 +624,10 @@ export const servicePages: ServicePageContent[] = [
     lead: "Get a senior-level Business Development resource without the cost or commitment of a full-time hire. We plug in, build your pipeline, and drive real outcomes.",
     whatWeDoHeading: "Strategic execution. Seamless integration.",
     whatWeDoBody:
-      "We embed as a fractional BD resource focused on your goals—handling outreach, follow-up, and pipeline management under your brand.",
+      "We embed as a fractional BD resource focused on your goals, handling outreach, follow-up, and pipeline management under your brand.",
     featureCards: [
       { icon: "Clock", title: "Dedicated bandwidth", body: "Senior BD firepower, part-time or custom hours aligned with your needs." },
-      { icon: "BarChart2", title: "Managed pipeline", body: "Outreach, follow-up, and tracking—so your calendar stays full with qualified meetings." },
+      { icon: "BarChart2", title: "Managed pipeline", body: "Outreach, follow-up, and tracking, so your calendar stays full with qualified meetings." },
       { icon: "Globe", title: "Multi-channel outreach", body: "Email, LinkedIn, calls, events, and more. We reach the right people, consistently." },
       { icon: "ShieldCheck", title: "You stay in control", body: "We operate under your brand, with your messaging, and your standards." },
     ],
@@ -650,7 +650,7 @@ export const servicePages: ServicePageContent[] = [
     chooseModelHeading: "Flexible engagement. Real results. Your choice.",
     provenImpactHeading: "Fractional. Focused. Measurable.",
     provenImpactBody:
-      "We deliver the same outcomes you expect from a full-time BD hire—without the overhead or long ramp.",
+      "We deliver the same outcomes you expect from a full-time BD hire, without the overhead or long ramp.",
     serviceStats: [
       { value: "$500M+", label: "Pipeline generated", detail: "Across multiple client engagements over the past 24 months." },
       { value: "52x", label: "Meetings set", detail: "Average increase in qualified meetings within the first 90 days." },
@@ -679,7 +679,7 @@ export const servicePages: ServicePageContent[] = [
       {
         question: "Can you work with our existing tools and CRM?",
         answer:
-          "Yes. We integrate with the tools you already use—including your CRM, email platform, and reporting workflows—so there's no disruption to your existing process.",
+          "Yes. We integrate with the tools you already use, including your CRM, email platform, and reporting workflows, so there's no disruption to your existing process.",
       },
       {
         question: "How soon will we see results?",
@@ -688,7 +688,7 @@ export const servicePages: ServicePageContent[] = [
       },
     ],
     ctaEyebrow: "Ready to Grow?",
-    ctaHeading: "Leverage senior BD expertise—without the full-time cost.",
+    ctaHeading: "Leverage senior BD expertise without the full-time cost.",
     ctaBody: "We become your fractional BD partner and help you build a stronger pipeline, faster.",
     heroImageUrl: "/assets/fbd-hero.png",
     heroImagePosition: "66% 70%",
@@ -708,10 +708,10 @@ export const servicePages: ServicePageContent[] = [
     eyebrow: "Buy-Side M&A Advisory",
     heroTitle: "Find the right deals. Do the right diligence. Close with confidence.",
     heroGoldLine: "Do the right diligence.",
-    lead: "We act as your buy-side partner—sourcing opportunities, running deep diligence, and helping you win the right deals at the right terms.",
+    lead: "We act as your buy-side partner, sourcing opportunities, running deep diligence, and helping you win the right deals at the right terms.",
     whatWeDoHeading: "End-to-end buy-side support that de-risks every decision.",
     whatWeDoBody:
-      "We don't just find deals—we evaluate, validate, and help you secure the right opportunities for long-term value creation.",
+      "We don't just find deals. We evaluate, validate, and help you secure the right opportunities for long-term value creation.",
     featureCards: [
       { icon: "Search", title: "Deal Sourcing", body: "We find off-market and on-market opportunities aligned with your criteria." },
       { icon: "SlidersHorizontal", title: "Target Screening", body: "Smart filtering and initial assessments to shortlist the best-fit opportunities." },
@@ -759,7 +759,7 @@ export const servicePages: ServicePageContent[] = [
       {
         question: "What types of companies do you help us acquire?",
         answer:
-          "We work across a wide range of industries and company types—from owner-operated businesses in the lower middle market to mid-sized companies with institutional backing. The fit depends on your thesis and criteria.",
+          "We work across a wide range of industries and company types, from owner-operated businesses in the lower middle market to mid-sized companies with institutional backing. The fit depends on your thesis and criteria.",
       },
       {
         question: "Do you only work with private companies?",
@@ -769,7 +769,7 @@ export const servicePages: ServicePageContent[] = [
       {
         question: "How involved are you in the negotiation process?",
         answer:
-          "Highly involved. We support buyers from initial conversation through LOI—including structuring, seller management, and deal term strategy. Our role is to protect your interests and keep the deal moving.",
+          "Highly involved. We support buyers from initial conversation through LOI, including structuring, seller management, and deal term strategy. Our role is to protect your interests and keep the deal moving.",
       },
       {
         question: "Can you support add-on acquisitions?",
@@ -778,7 +778,7 @@ export const servicePages: ServicePageContent[] = [
       },
     ],
     ctaEyebrow: "Ready to Acquire?",
-    ctaHeading: "Let's find and close the right deals—together.",
+    ctaHeading: "Let's find and close the right deals, together.",
     ctaBody: "Our buy-side advisory helps you build stronger businesses and create lasting value.",
     heroImageUrl:
       "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=1200&q=80",
@@ -801,15 +801,15 @@ export const servicePages: ServicePageContent[] = [
     lead: "We help dealmakers and investment firms implement AI solutions that automate work, surface insights, and give you a competitive edge.",
     whatWeDoHeading: "AI solutions designed for dealmakers.",
     whatWeDoBody:
-      "We plan, build, and integrate AI solutions that fit your workflow—so your team saves time, reduces manual work, and makes better decisions, faster.",
+      "We plan, build, and integrate AI solutions that fit your workflow, so your team saves time, reduces manual work, and makes better decisions, faster.",
     featureCards: [
       { icon: "Zap", title: "Process Automation", body: "Automate repetitive tasks and workflows to save hours every week." },
       { icon: "BarChart2", title: "Data & Insights", body: "Turn your data into actionable insights with AI-powered analytics." },
       { icon: "Brain", title: "Research & Intelligence", body: "Faster research, smarter summaries, and deeper market & company intelligence." },
       { icon: "MessageSquare", title: "Content & Comms", body: "AI-assisted drafting, summaries, and communications that stay on-brand." },
-      { icon: "Link2", title: "Seamless Integration", body: "We integrate AI into your existing tools and systems—without disruption." },
+      { icon: "Link2", title: "Seamless Integration", body: "We integrate AI into your existing tools and systems, without disruption." },
     ],
-    builtForHeading: "AI that works for your team—not the other way around.",
+    builtForHeading: "AI that works for your team, not the other way around.",
     builtForBody: "We focus on practical AI that drives results, not experiments.",
     builtForChecklist: [
       "Tailored to your workflows",

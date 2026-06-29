@@ -276,7 +276,7 @@ const pinNodes = CITIES.map((c, i) => {
   if (yp < 22) b.classList.add("below");
   if (xp > 80) b.classList.add("alignR");
   else if (xp < 20) b.classList.add("alignL");
-  b.setAttribute("aria-label", c.city + ", " + c.state + " — " + c.service);
+  b.setAttribute("aria-label", c.city + ", " + c.state + " - " + c.service);
   b.innerHTML =
     '<span class="halo"></span><span class="ring"></span><span class="dot"></span>' +
     '<span class="tip"><b>' + c.city + ", " + c.state + '</b> <i>&middot; ' + c.service + "</i></span>";
