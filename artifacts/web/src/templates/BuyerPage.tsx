@@ -119,7 +119,9 @@ export default function BuyerPage() {
   if (!page) return <Navigate to="/who-we-serve" replace />;
 
   const statsColClass =
-    page.stats.length === 4 ? "grid-cols-2 lg:grid-cols-4" : "grid-cols-3";
+    page.stats.length === 4
+      ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-4"
+      : "grid-cols-1 sm:grid-cols-3";
 
   return (
     <>
