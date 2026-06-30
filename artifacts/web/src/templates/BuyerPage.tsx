@@ -326,7 +326,7 @@ export default function BuyerPage() {
                 {page.provenImpactHeading}
               </h2>
               {page.provenImpactBody && (
-                <p className="mt-4 text-base leading-7 text-ivory/58">{page.provenImpactBody}</p>
+                <p className="mt-4 text-base leading-7 text-ivory/80">{page.provenImpactBody}</p>
               )}
             </div>
             <div className={cn("grid gap-4", statsColClass)}>
@@ -343,9 +343,9 @@ export default function BuyerPage() {
                       </span>
                     )}
                     <p className="font-heading text-3xl text-gold md:text-4xl">{stat.value}</p>
-                    {stat.label && <p className="label mt-3 text-ivory/55">{stat.label}</p>}
+                    {stat.label && <p className="label mt-3 text-ivory/85">{stat.label}</p>}
                     {stat.detail && (
-                      <p className="mt-2 text-xs leading-5 text-ivory/42">{stat.detail}</p>
+                      <p className="mt-2 text-xs leading-5 text-ivory/70">{stat.detail}</p>
                     )}
                   </div>
                 );
@@ -363,7 +363,7 @@ export default function BuyerPage() {
                     <span className="mt-1 grid size-5 shrink-0 place-items-center rounded-full border border-gold text-gold">
                       <Check className="size-3" aria-hidden="true" />
                     </span>
-                    <span className="text-sm leading-7 text-ivory/68">{item}</span>
+                    <span className="text-sm leading-7 text-ivory/85">{item}</span>
                   </li>
                 ))}
               </ul>
@@ -424,7 +424,7 @@ export default function BuyerPage() {
             <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
               {page.ctaHeading}
             </h2>
-            <p className="mt-5 text-base leading-7 text-ivory/64 md:text-lg">{page.ctaBody}</p>
+            <p className="mt-5 text-base leading-7 text-ivory/85 md:text-lg">{page.ctaBody}</p>
             <div className="mt-8">
               <Button to={BOOKING_HASH} size="large">
                 Book A Strategy Call
