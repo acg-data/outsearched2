@@ -1,4 +1,4 @@
-import { CardGrid, ConversionCTA, LinkCardGrid, PageHero, Section, SectionHeading } from "@/components/Blocks";
+import { CardGrid, ConversionCTA, LinkCardGrid, PageHero, Section, SectionHeading, VideoTestimonialGrid } from "@/components/Blocks";
 import { serviceHubCards, servicesMeta } from "@/data/site";
 import { usePageMeta } from "@/hooks/usePageMeta";
 
@@ -27,6 +27,10 @@ export default function ServicesPage() {
       <Section tone="navy">
         <SectionHeading eyebrow="Deal Lifecycle" title="We meet you where the deal already is" body="The work can begin at mandate definition, target mapping, outreach execution, negotiation support, or systems implementation." light align="center" className="mb-12" />
         <CardGrid cards={stages} columns={4} light />
+      </Section>
+      <Section tone="white">
+        <SectionHeading eyebrow="Hear Our Clients" title="In their own words." align="center" className="mb-12" />
+        <VideoTestimonialGrid className="mx-auto max-w-4xl" />
       </Section>
       <ConversionCTA />
     </>
