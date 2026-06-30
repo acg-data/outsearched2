@@ -25,6 +25,7 @@ import { servicePages, servicesMeta, type ServiceFeatureCard } from "@/data/site
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { BOOKING_HASH } from "@/lib/constants";
 import { Button } from "@/components/Button";
+import { VideoTestimonialGrid } from "@/components/Blocks";
 import { cn } from "@/lib/utils";
 
 const trustedLogos = ["Wintrust", "Kroll", "Houlihan Lokey", "Lazard"];
@@ -382,6 +383,19 @@ export default function ServicePage() {
               ))}
             </div>
           </div>
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ───────────────────────────────────── */}
+      <section className="bg-ivory py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="mx-auto max-w-2xl text-center">
+            <p className="label text-goldDark">Hear Our Clients</p>
+            <h2 className="mt-4 font-heading text-3xl leading-tight text-navy md:text-4xl text-balance">
+              In their own words.
+            </h2>
+          </div>
+          <VideoTestimonialGrid className="mx-auto mt-12 max-w-4xl" />
         </div>
       </section>
 
