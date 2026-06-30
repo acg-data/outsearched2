@@ -110,6 +110,11 @@ function FAQRow({ question, answer }: { question: string; answer: string }) {
   );
 }
 
+const TESTIMONIAL_VIDEOS = [
+  { id: "zsCD5XCu6CM", title: "OutSearched client testimonial 1" },
+  { id: "MNvww9YIdDg", title: "OutSearched client testimonial 2" },
+];
+
 export default function BuyerPage() {
   const { slug } = useParams();
   const page = buyerPages.find((item) => item.slug === slug);
@@ -403,6 +408,35 @@ export default function BuyerPage() {
                 <FAQRow key={item.question} question={item.question} answer={item.answer} />
               ))}
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* ── TESTIMONIALS ───────────────────────────────────── */}
+      <section className="bg-ink py-16 md:py-24">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="max-w-2xl">
+            <p className="label text-gold">Hear Our Clients</p>
+            <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
+              In their own words.
+            </h2>
+          </div>
+          <div className="mt-10 grid gap-6 md:grid-cols-2">
+            {TESTIMONIAL_VIDEOS.map((video) => (
+              <div
+                key={video.id}
+                className="overflow-hidden rounded-lg border border-white/10 bg-white/5"
+              >
+                <iframe
+                  title={video.title}
+                  src={`https://www.youtube.com/embed/${video.id}`}
+                  className="aspect-video w-full"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                  allowFullScreen
+                  loading="lazy"
+                />
+              </div>
+            ))}
           </div>
         </div>
       </section>
