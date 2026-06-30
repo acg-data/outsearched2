@@ -14,7 +14,6 @@ import {
   clientLogos,
   deals,
   homeMeta,
-  testimonials,
   buyerHubCards,
 } from "@/data/site";
 import { Link } from "react-router";
@@ -178,17 +177,7 @@ export default function HomePage() {
 
       <Section tone="white">
         <SectionHeading eyebrow="Hear Our Clients" title="In their own words" align="center" className="mb-12" />
-        <VideoTestimonialGrid className="mx-auto mb-12 max-w-4xl" />
-        <div className="grid gap-5 md:grid-cols-3">
-          {testimonials.map((testimonial) => (
-            <article key={testimonial.name} className="rounded-lg border border-navy/10 bg-ivory p-6">
-              <p className="font-heading text-2xl text-navy">{testimonial.title}</p>
-              <blockquote className="mt-4 text-sm leading-7 text-navy/65">"{testimonial.quote}"</blockquote>
-              <p className="mt-6 font-bold text-navy">{testimonial.name}</p>
-              <p className="text-sm text-navy/55">{testimonial.role}</p>
-            </article>
-          ))}
-        </div>
+        <VideoTestimonialGrid className="mx-auto max-w-4xl" />
       </Section>
 
       <ConversionCTA />
