@@ -38,7 +38,7 @@ A multi-page marketing site with a hero video, service offerings, buyer segments
 
 ## User preferences
 
-_None recorded yet._
+- No em dashes (—) anywhere in site copy; they read "AI-y". When pulling/porting content that contains them, rewrite contextually (comma, colon, period, or restructure), never a blanket character swap. Verify with `rg -c "—" artifacts/web/src`.
 
 ## Gotchas
 
