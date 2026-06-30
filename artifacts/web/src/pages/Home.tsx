@@ -6,6 +6,7 @@ import {
   Section,
   SectionHeading,
   BuyerIcon,
+  VideoTestimonialGrid,
 } from "@/components/Blocks";
 import { Check } from "lucide-react";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -176,7 +177,8 @@ export default function HomePage() {
       </Section>
 
       <Section tone="white">
-        <SectionHeading eyebrow="From Our Clients" title="In their own words" align="center" className="mb-12" />
+        <SectionHeading eyebrow="Hear Our Clients" title="In their own words" align="center" className="mb-12" />
+        <VideoTestimonialGrid className="mx-auto mb-12 max-w-4xl" />
         <div className="grid gap-5 md:grid-cols-3">
           {testimonials.map((testimonial) => (
             <article key={testimonial.name} className="rounded-lg border border-navy/10 bg-ivory p-6">

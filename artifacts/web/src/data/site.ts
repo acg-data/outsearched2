@@ -275,6 +275,11 @@ export const testimonials = [
   },
 ];
 
+export const testimonialVideos = [
+  { id: "zsCD5XCu6CM", title: "OutSearched client testimonial 1" },
+  { id: "MNvww9YIdDg", title: "OutSearched client testimonial 2" },
+];
+
 export const principles: ContentCard[] = [
   {
     title: "Aligned economics",

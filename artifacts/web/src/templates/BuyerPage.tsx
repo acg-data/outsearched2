@@ -30,6 +30,7 @@ import { buyerPages, whoWeServeMeta, type ServiceFeatureCard } from "@/data/site
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { BOOKING_HASH } from "@/lib/constants";
 import { Button } from "@/components/Button";
+import { VideoTestimonialGrid } from "@/components/Blocks";
 import { cn } from "@/lib/utils";
 
 const iconMap: Record<string, LucideIcon> = {
@@ -109,11 +110,6 @@ function FAQRow({ question, answer }: { question: string; answer: string }) {
     </div>
   );
 }
-
-const TESTIMONIAL_VIDEOS = [
-  { id: "zsCD5XCu6CM", title: "OutSearched client testimonial 1" },
-  { id: "MNvww9YIdDg", title: "OutSearched client testimonial 2" },
-];
 
 export default function BuyerPage() {
   const { slug } = useParams();
@@ -421,23 +417,7 @@ export default function BuyerPage() {
               In their own words.
             </h2>
           </div>
-          <div className="mt-10 grid gap-6 md:grid-cols-2">
-            {TESTIMONIAL_VIDEOS.map((video) => (
-              <div
-                key={video.id}
-                className="overflow-hidden rounded-lg border border-white/10 bg-white/5"
-              >
-                <iframe
-                  title={video.title}
-                  src={`https://www.youtube.com/embed/${video.id}`}
-                  className="aspect-video w-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                  allowFullScreen
-                  loading="lazy"
-                />
-              </div>
-            ))}
-          </div>
+          <VideoTestimonialGrid className="mt-10" />
         </div>
       </section>
 

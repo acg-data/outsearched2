@@ -17,6 +17,7 @@ import { BOOKING_HASH, BOOKING_URL, VIMEO_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
 import type { ContentCard, FAQItem, Stat } from "@/data/site";
+import { testimonialVideos } from "@/data/site";
 import { useState, type ReactNode } from "react";
 
 interface SectionProps {
@@ -102,6 +103,28 @@ export function PageHero({ eyebrow, title, lead, media = false, compact = false,
         {media ? <HeroMedia /> : null}
       </div>
     </section>
+  );
+}
+
+export function VideoTestimonialGrid({ className }: { className?: string }) {
+  return (
+    <div className={cn("grid gap-6 md:grid-cols-2", className)}>
+      {testimonialVideos.map((video) => (
+        <div
+          key={video.id}
+          className="overflow-hidden rounded-lg border border-navy/10 bg-navy/5 shadow-sm"
+        >
+          <iframe
+            title={video.title}
+            src={`https://www.youtube.com/embed/${video.id}`}
+            className="aspect-video w-full"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowFullScreen
+            loading="lazy"
+          />
+        </div>
+      ))}
+    </div>
   );
 }
 
