@@ -93,9 +93,24 @@ export default function HomePage() {
   return (
     <>
       <PageHero
-        eyebrow="Lower Middle Market Origination & Advisory"
-        title="Buy-Side Advisory & Proprietary Deal Flow for the Lower Middle Market"
-        lead="OutSearched builds proprietary, off-market pipelines direct from owners, and advises buyers through to close, including on banked deals."
+        eyebrow="Serious about buying a business?"
+        title={
+          <>
+            The Best Businesses Sell Before They&rsquo;re Listed.{" "}
+            <em className="not-italic text-gold">
+              We&rsquo;ll Get Them To You Before They Hit The Market.
+            </em>
+          </>
+        }
+        lead={
+          <>
+            <strong className="font-semibold text-ivory">
+              Over $500M in off-market deals sourced.
+            </strong>{" "}
+            We find, contact, and qualify off-market business owners that match
+            your exact buy box - no brokers, no auctions, no wasted time.
+          </>
+        }
         media
       />
 

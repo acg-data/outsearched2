@@ -68,8 +68,8 @@ export function SectionHeading({ eyebrow, title, body, align = "left", light = f
 
 interface HeroProps {
   eyebrow?: string;
-  title: string;
-  lead: string;
+  title: ReactNode;
+  lead: ReactNode;
   media?: boolean;
   compact?: boolean;
   crumb?: string;
