@@ -247,14 +247,20 @@ export function StatsGrid({ stats, light = false }: { stats: Stat[]; light?: boo
   );
 }
 
-export function LogoCloud({ logos }: { logos: { name: string; src: string }[] }) {
+export function LogoCloud({ logos, label }: { logos: { name: string; src: string }[]; label?: string }) {
   return (
-    <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-      {logos.map((logo) => (
-        <div key={logo.name} className="group grid min-h-24 place-items-center rounded-lg border border-navy/8 bg-white px-5 py-4 transition duration-300 hover:-translate-y-0.5 hover:border-gold/30 hover:shadow-md">
-          <img src={logo.src} alt={logo.name} className="max-h-12 w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
-        </div>
-      ))}
+    <div>
+      {label ? <p className="label mb-9 text-center text-navy/45">{label}</p> : null}
+      <div className="flex flex-wrap items-center justify-center gap-x-10 gap-y-8 lg:gap-x-14">
+        {logos.map((logo) => (
+          <img
+            key={logo.name}
+            src={logo.src}
+            alt={logo.name}
+            className="h-9 w-auto max-w-[150px] object-contain opacity-55 grayscale transition duration-300 hover:opacity-100 hover:grayscale-0 md:h-10"
+          />
+        ))}
+      </div>
     </div>
   );
 }
