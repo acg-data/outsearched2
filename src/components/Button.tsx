@@ -29,8 +29,9 @@ export function Button({
   onClick,
 }: ButtonProps) {
   const classes = cn(
-    "inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase tracking-[0.08em] transition",
+    "group inline-flex items-center justify-center gap-2 rounded-full font-bold uppercase tracking-[0.08em] transition duration-300",
     "focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-gold",
+    variant !== "ghost" && "hover:-translate-y-0.5 active:translate-y-0",
     size === "large" ? "min-h-[52px] px-7 text-[13px]" : "min-h-11 px-5 text-[12px]",
     variantClasses[variant],
     className,
@@ -39,7 +40,9 @@ export function Button({
   const content = (
     <>
       <span>{children}</span>
-      {variant !== "ghost" ? <ArrowRight className="size-4" aria-hidden="true" /> : null}
+      {variant !== "ghost" ? (
+        <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
+      ) : null}
     </>
   );
 

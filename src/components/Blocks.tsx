@@ -16,6 +16,7 @@ import {
 import { BOOKING_HASH, BOOKING_URL, VIMEO_URL } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 import { Button } from "@/components/Button";
+import { Reveal } from "@/components/Reveal";
 import type { ContentCard, FAQItem, Stat } from "@/data/site";
 import { useState, type ReactNode } from "react";
 
@@ -36,7 +37,7 @@ const toneClasses = {
 export function Section({ children, tone = "ivory", className, id }: SectionProps) {
   return (
     <section id={id} className={cn("scroll-mt-24 py-16 md:scroll-mt-28 md:py-24 lg:py-28", toneClasses[tone], className)}>
-      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">{children}</div>
+      <Reveal className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">{children}</Reveal>
     </section>
   );
 }
@@ -54,7 +55,11 @@ export function SectionHeading({ eyebrow, title, body, align = "left", light = f
   return (
     <div className={cn("max-w-3xl", align === "center" && "mx-auto text-center", className)}>
       {eyebrow ? (
-        <p className={cn("label mb-4", light ? "text-gold" : "text-goldDark")}>{eyebrow}</p>
+        <p className={cn("label mb-4 flex items-center gap-3", align === "center" && "justify-center", light ? "text-gold" : "text-goldDark")}>
+          <span className="h-px w-8 shrink-0 bg-current opacity-70" aria-hidden="true" />
+          {eyebrow}
+          {align === "center" ? <span className="h-px w-8 shrink-0 bg-current opacity-70" aria-hidden="true" /> : null}
+        </p>
       ) : null}
       <h2 className={cn("font-heading text-3xl leading-tight md:text-5xl text-balance", light ? "text-ivory" : "text-navy")}>
         {title}
@@ -78,7 +83,7 @@ interface HeroProps {
 export function PageHero({ eyebrow, title, lead, media = false, compact = false, crumb }: HeroProps) {
   return (
     <section className="relative overflow-hidden bg-navy text-ivory">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(199,164,74,0.18),transparent_34%),linear-gradient(135deg,#0b1b34_0%,#10284b_48%,#08111f_100%)]" />
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(199,164,74,0.18),transparent_34%),radial-gradient(circle_at_85%_85%,rgba(199,164,74,0.1),transparent_40%),linear-gradient(135deg,#0b1b34_0%,#10284b_48%,#08111f_100%)]" />
       <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-gold/50 to-transparent" />
       <div
         className={cn(
@@ -89,10 +94,16 @@ export function PageHero({ eyebrow, title, lead, media = false, compact = false,
       >
         <div className={cn(!media && "mx-auto max-w-4xl")}>
           {crumb ? <p className="mb-4 text-sm text-ivory/55">{crumb}</p> : null}
-          {eyebrow ? <p className="label mb-5 text-gold">{eyebrow}</p> : null}
-          <h1 className="font-heading text-[2.35rem] leading-[1.04] sm:text-5xl md:text-6xl lg:text-7xl text-balance">{title}</h1>
-          <p className="mt-5 max-w-3xl text-base leading-7 text-ivory/72 md:mt-7 md:text-xl md:leading-8">{lead}</p>
-          <div className={cn("mt-7 flex flex-col gap-3 sm:flex-row md:mt-9", !media && "justify-center")}>
+          {eyebrow ? (
+            <p className={cn("label rise mb-5 flex items-center gap-3 text-gold", !media && "justify-center")}>
+              <span className="h-px w-8 shrink-0 bg-current opacity-70" aria-hidden="true" />
+              {eyebrow}
+              {!media ? <span className="h-px w-8 shrink-0 bg-current opacity-70" aria-hidden="true" /> : null}
+            </p>
+          ) : null}
+          <h1 className="rise rise-2 font-heading text-[2.35rem] leading-[1.04] sm:text-5xl md:text-6xl lg:text-7xl text-balance">{title}</h1>
+          <p className="rise rise-3 mt-5 max-w-3xl text-base leading-7 text-ivory/72 md:mt-7 md:text-xl md:leading-8">{lead}</p>
+          <div className={cn("rise rise-4 mt-7 flex flex-col gap-3 sm:flex-row md:mt-9", !media && "justify-center")}>
             <Button to={BOOKING_HASH} size="large">
               Book A Strategy Call
             </Button>
@@ -107,7 +118,7 @@ export function PageHero({ eyebrow, title, lead, media = false, compact = false,
 
 function HeroMedia() {
   return (
-    <div className="relative">
+    <div className="rise rise-3 relative">
       <div className="overflow-hidden rounded-lg border border-white/10 bg-white/6 shadow-2xl">
         <iframe
           title="OutSearched overview video"
@@ -226,7 +237,7 @@ export function StatsGrid({ stats, light = false }: { stats: Stat[]; light?: boo
   return (
     <div className="grid gap-4 sm:grid-cols-3">
       {stats.map((stat) => (
-        <div key={stat.label} className={cn("flex h-full min-h-[210px] min-w-0 flex-col overflow-hidden rounded-lg border p-5 [container-type:inline-size]", light ? "border-white/10 bg-white/6" : "border-navy/10 bg-white")}>
+        <div key={stat.label} className={cn("flex h-full min-h-[210px] min-w-0 flex-col overflow-hidden rounded-lg border p-5 transition-colors duration-300 [container-type:inline-size]", light ? "border-white/10 bg-white/6 hover:border-gold/40" : "border-navy/10 bg-white hover:border-gold/40")}>
           <p className="flex min-h-14 max-w-full items-end whitespace-nowrap font-heading text-[clamp(2rem,12cqw,3rem)] leading-none text-gold">{stat.value}</p>
           <p className={cn("label mt-3 min-h-12", light ? "text-ivory/64" : "text-navy/55")}>{stat.label}</p>
           {stat.detail ? <p className={cn("mt-3 text-sm leading-6", light ? "text-ivory/56" : "text-navy/55")}>{stat.detail}</p> : null}
@@ -240,8 +251,8 @@ export function LogoCloud({ logos }: { logos: { name: string; src: string }[] })
   return (
     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
       {logos.map((logo) => (
-        <div key={logo.name} className="grid min-h-24 place-items-center rounded-lg border border-navy/8 bg-white px-5 py-4">
-          <img src={logo.src} alt={logo.name} className="max-h-12 w-full object-contain opacity-70 grayscale transition hover:opacity-100 hover:grayscale-0" />
+        <div key={logo.name} className="group grid min-h-24 place-items-center rounded-lg border border-navy/8 bg-white px-5 py-4 transition duration-300 hover:-translate-y-0.5 hover:border-gold/30 hover:shadow-md">
+          <img src={logo.src} alt={logo.name} className="max-h-12 w-full object-contain opacity-70 grayscale transition duration-300 group-hover:opacity-100 group-hover:grayscale-0" />
         </div>
       ))}
     </div>
@@ -259,7 +270,7 @@ export function CardGrid({ cards, columns = 3, light = false }: { cards: Content
       )}
     >
       {cards.map((card) => (
-        <article key={card.title} className={cn("rounded-lg border p-6", light ? "border-white/10 bg-white/6" : "border-navy/10 bg-white")}>
+        <article key={card.title} className={cn("rounded-lg border p-6 transition duration-300 hover:-translate-y-1", light ? "border-white/10 bg-white/6 hover:border-gold/40 hover:bg-white/10" : "border-navy/10 bg-white hover:border-gold/40 hover:shadow-lg")}>
           {card.label ? <p className={cn("label mb-4", light ? "text-gold" : "text-goldDark")}>{card.label}</p> : null}
           <h3 className={cn("font-heading text-2xl leading-tight", light ? "text-ivory" : "text-navy")}>
             <FormattedTitle title={card.title} />
@@ -302,8 +313,10 @@ export function DealGrid({
   return (
     <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
       {deals.map((deal) => (
-        <article key={deal.title} className="overflow-hidden rounded-lg border border-navy/10 bg-white">
-          <img src={deal.imageUrl} alt={deal.imageAlt} className="aspect-[16/10] w-full object-cover" loading="lazy" />
+        <article key={deal.title} className="group overflow-hidden rounded-lg border border-navy/10 bg-white transition duration-300 hover:-translate-y-1 hover:border-gold/40 hover:shadow-lg">
+          <div className="overflow-hidden">
+            <img src={deal.imageUrl} alt={deal.imageAlt} className="aspect-[16/10] w-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+          </div>
           <div className="p-5">
             <h3 className="font-heading text-2xl leading-tight text-navy">
               <FormattedTitle title={deal.title} />
@@ -338,7 +351,7 @@ export function FAQList({ items }: { items: FAQItem[] }) {
   return (
     <div className="grid gap-3">
       {items.map((item) => (
-        <details key={item.question} className="group rounded-lg border border-navy/10 bg-white p-5">
+        <details key={item.question} className="group rounded-lg border border-navy/10 bg-white p-5 transition-colors duration-300 hover:border-gold/40">
           <summary className="flex cursor-pointer list-none items-center justify-between gap-6 font-heading text-xl text-navy">
             {item.question}
             <span className="text-gold transition group-open:rotate-45">+</span>
@@ -352,8 +365,9 @@ export function FAQList({ items }: { items: FAQItem[] }) {
 
 export function ConversionCTA({ compact = false }: { compact?: boolean }) {
   return (
-    <Section tone="navy" className={compact ? "py-14 md:py-16" : undefined}>
-      <div className="max-w-3xl">
+    <Section tone="navy" className={cn("relative overflow-hidden", compact && "py-14 md:py-16")}>
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_82%_18%,rgba(199,164,74,0.14),transparent_46%)]" aria-hidden="true" />
+      <div className="relative max-w-3xl">
         <SectionHeading
           eyebrow="Get Started"
           title="Find your next deal"

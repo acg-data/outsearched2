@@ -30,6 +30,7 @@ import { servicePages, servicesMeta, type ServiceFeatureCard } from "@/data/site
 import { usePageMeta } from "@/hooks/usePageMeta";
 import { BOOKING_HASH } from "@/lib/constants";
 import { Button } from "@/components/Button";
+import { Reveal } from "@/components/Reveal";
 import { cn } from "@/lib/utils";
 
 const trustedLogos = ["Wintrust", "Kroll", "Houlihan Lokey", "Lazard"];
@@ -59,7 +60,7 @@ const iconMap: Record<string, LucideIcon> = {
 function HeroTitle({ title, goldLine }: { title: string; goldLine: string }) {
   const idx = title.indexOf(goldLine);
   const classes =
-    "font-heading text-[2.4rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-[5rem] text-balance";
+    "rise rise-2 font-heading text-[2.4rem] leading-[1.05] sm:text-5xl md:text-6xl lg:text-[5rem] text-balance";
   if (idx === -1) {
     return <h1 className={classes}>{title}</h1>;
   }
@@ -77,7 +78,7 @@ function HeroTitle({ title, goldLine }: { title: string; goldLine: string }) {
 function FeatureCardItem({ card }: { card: ServiceFeatureCard }) {
   const Icon = iconMap[card.icon] ?? Search;
   return (
-    <div className="flex flex-col gap-4 rounded-lg border border-navy/10 bg-white p-5">
+    <div className="flex flex-col gap-4 rounded-lg border border-navy/10 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-lg">
       <span className="grid size-10 place-items-center rounded-full border border-gold/40 bg-gold/8 text-goldDark">
         <Icon className="size-5" aria-hidden="true" />
       </span>
@@ -92,7 +93,7 @@ function FeatureCardItem({ card }: { card: ServiceFeatureCard }) {
 function FAQRow({ question, answer }: { question: string; answer: string }) {
   const [open, setOpen] = useState(false);
   return (
-    <div className="overflow-hidden rounded-lg border border-white/10">
+    <div className="overflow-hidden rounded-lg border border-white/10 transition-colors duration-300 hover:border-gold/40">
       <button
         className="flex w-full items-center justify-between gap-6 px-6 py-4 text-left"
         onClick={() => setOpen(!open)}
@@ -140,18 +141,21 @@ export default function ServicePage() {
 
         <div className="relative mx-auto max-w-7xl px-4 pb-16 pt-28 sm:px-6 md:pb-20 md:pt-36 lg:px-8">
           <div className="max-w-[600px]">
-            <p className="label mb-5 text-gold">{page.eyebrow}</p>
+            <p className="label rise mb-5 flex items-center gap-3 text-gold">
+              <span className="h-px w-8 shrink-0 bg-current opacity-70" aria-hidden="true" />
+              {page.eyebrow}
+            </p>
             <HeroTitle title={page.heroTitle} goldLine={page.heroGoldLine} />
-            <p className="mt-6 max-w-xl text-base leading-7 text-ivory/68 md:text-lg md:leading-8">
+            <p className="rise rise-3 mt-6 max-w-xl text-base leading-7 text-ivory/68 md:text-lg md:leading-8">
               {page.lead}
             </p>
-            <div className="mt-8">
+            <div className="rise rise-4 mt-8">
               <Button to={BOOKING_HASH} size="large">
                 Book A Strategy Call
               </Button>
             </div>
 
-            <div className="mt-10 border-t border-white/10 pt-8">
+            <div className="rise rise-5 mt-10 border-t border-white/10 pt-8">
               <p className="label text-ivory/40">Trusted by Dealmakers</p>
               <div className="mt-4 flex flex-wrap items-center gap-x-7 gap-y-3">
                 {trustedLogos.map((name) => (
@@ -170,7 +174,7 @@ export default function ServicePage() {
 
       {/* ── WHAT WE DO ─────────────────────────────────────── */}
       <section className="bg-white py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-8 lg:grid-cols-2 lg:items-start">
             <div>
               <p className="label text-goldDark">What We Do</p>
@@ -195,12 +199,12 @@ export default function ServicePage() {
               <FeatureCardItem key={card.title} card={card} />
             ))}
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── BUILT FOR ──────────────────────────────────────── */}
       <section className="bg-navy py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
             {/* Left */}
             <div>
@@ -223,7 +227,7 @@ export default function ServicePage() {
 
             {/* Right: VS comparison */}
             <div className="grid items-start gap-4 sm:grid-cols-[1fr_auto_1fr]">
-              <div className="rounded-lg border border-white/10 bg-white/5 p-5">
+              <div className="rounded-lg border border-white/10 bg-white/5 p-5 transition-colors duration-300 hover:border-gold/30">
                 <p className="label text-gold/70">{page.vsLeft.title}</p>
                 <ul className="mt-5 grid gap-3">
                   {page.vsLeft.items.map((item) => (
@@ -243,7 +247,7 @@ export default function ServicePage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-white/10 bg-white/5 p-5">
+              <div className="rounded-lg border border-white/10 bg-white/5 p-5 transition-colors duration-300 hover:border-gold/30">
                 <p className="label text-gold/70">{page.vsRight.title}</p>
                 <ul className="mt-5 grid gap-3">
                   {page.vsRight.items.map((item) => (
@@ -258,12 +262,12 @@ export default function ServicePage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── CHOOSE YOUR MODEL / ENGAGEMENT ─────────────────── */}
       <section className="bg-ivory py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.65fr_1.35fr] lg:items-start">
             <div>
               <p className="label text-goldDark">{page.engagementEyebrow}</p>
@@ -305,7 +309,7 @@ export default function ServicePage() {
                 ) : (
                   <div
                     key={card.title}
-                    className="group flex flex-col gap-4 rounded-lg border border-navy/10 bg-white p-5"
+                    className="group flex flex-col gap-4 rounded-lg border border-navy/10 bg-white p-5 transition duration-300 hover:-translate-y-1 hover:border-gold/50 hover:shadow-lg"
                   >
                     {cardInner}
                   </div>
@@ -331,12 +335,12 @@ export default function ServicePage() {
               </div>
             );
           })()}
-        </div>
+        </Reveal>
       </section>
 
       {/* ── PROVEN IMPACT ──────────────────────────────────── */}
       <section className="bg-ink py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.75fr_1.25fr] lg:items-start">
             <div>
               <p className="label text-gold">Proven Impact</p>
@@ -351,7 +355,7 @@ export default function ServicePage() {
                 return (
                   <div
                     key={stat.label}
-                    className="flex flex-col rounded-lg border border-white/10 bg-white/5 p-5"
+                    className="flex flex-col rounded-lg border border-white/10 bg-white/5 p-5 transition-colors duration-300 hover:border-gold/40"
                   >
                     {StatIcon && (
                       <span className="mb-4 grid size-10 place-items-center rounded-full border border-gold/40 bg-gold/10 text-gold">
@@ -398,12 +402,12 @@ export default function ServicePage() {
               </div>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── FAQ ────────────────────────────────────────────── */}
       <section className="bg-navy py-16 md:py-24">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 lg:grid-cols-[0.55fr_1.45fr] lg:items-start">
             <div>
               <p className="label text-gold">Questions Answered</p>
@@ -417,7 +421,7 @@ export default function ServicePage() {
               ))}
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── CTA ────────────────────────────────────────────── */}
@@ -433,7 +437,7 @@ export default function ServicePage() {
         </div>
         <div className="absolute inset-0 bg-gradient-to-b from-ink/20 via-transparent to-ink/60 lg:hidden" />
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="max-w-lg">
             <p className="label text-gold">{page.ctaEyebrow}</p>
             <h2 className="mt-4 font-heading text-3xl leading-tight text-ivory md:text-5xl text-balance">
@@ -446,7 +450,7 @@ export default function ServicePage() {
               </Button>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

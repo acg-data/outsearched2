@@ -54,7 +54,7 @@ export default function Layout() {
 
   return (
     <div className="min-h-screen bg-ivory text-navy">
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0B1B34] shadow-xl shadow-ink/10">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-navy/85 shadow-xl shadow-ink/10 backdrop-blur-md">
         <nav className="mx-auto flex h-20 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8" aria-label="Primary">
           <Link to="/" className="flex items-center gap-3" aria-label="OutSearched home" onClick={closeMenu}>
             <img src="/assets/outsearched-logo.webp" alt="OutSearched" className="h-11 w-auto" />
@@ -102,8 +102,9 @@ function DesktopNavLink({ to, children }: { to: string; children: string }) {
       to={to}
       className={({ isActive }) =>
         cn(
-          "text-sm font-semibold text-gold transition hover:text-goldLight",
-          isActive && "text-gold",
+          "relative text-sm font-semibold text-gold transition hover:text-goldLight",
+          "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 hover:after:scale-x-100",
+          isActive && "after:scale-x-100",
         )
       }
     >
@@ -128,7 +129,11 @@ function DesktopDropdown({
     <div className="group relative">
       <Link
         to={basePath}
-        className={cn("inline-flex items-center gap-1 text-sm font-semibold text-gold transition hover:text-goldLight", active && "text-gold")}
+        className={cn(
+          "relative inline-flex items-center gap-1 text-sm font-semibold text-gold transition hover:text-goldLight",
+          "after:absolute after:-bottom-1.5 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-gold after:transition-transform after:duration-300 group-hover:after:scale-x-100",
+          active && "after:scale-x-100",
+        )}
       >
         {label}
         <ChevronDown className="size-4 transition group-hover:rotate-180" aria-hidden="true" />
@@ -201,7 +206,8 @@ function MobileGroup({
 
 function SiteFooter() {
   return (
-    <footer className="border-t border-white/10 bg-navy text-ivory">
+    <footer className="bg-navy text-ivory">
+      <div className="h-px w-full bg-gradient-to-r from-transparent via-gold/50 to-transparent" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 sm:px-6 md:gap-10 md:py-14 md:grid-cols-[1.2fr_1fr_1fr_1fr] lg:px-8">
         <div>
           <Link to="/" aria-label="OutSearched home">
@@ -236,7 +242,7 @@ function FooterColumn({ title, links }: { title: string; links: { label: string;
     <ul className="space-y-3">
       {links.map((link) => (
         <li key={link.path}>
-          <Link to={link.path} className="text-sm text-ivory/62 transition hover:text-gold">
+          <Link to={link.path} className="inline-block text-sm text-ivory/62 transition duration-300 hover:translate-x-1 hover:text-gold">
             {link.label}
           </Link>
         </li>
